@@ -4,6 +4,7 @@
 #include <arpa/inet.h>
  
 #define PORT 5050
+#define buffer_size 2048
  
 int main(void) {
     int srv = socket(AF_INET, SOCK_STREAM, 0);
@@ -15,13 +16,13 @@ int main(void) {
     listen(srv, 5);
     printf("Listening on http://localhost:%d\n", PORT);
  
-    char buf[2048];
+    char buf[buffer_size];
     const char *response =
         "HTTP/1.1 200 OK\r\n"
         "Content-Type: text/html\r\n"
         "Connection: close\r\n"
         "\r\n"
-        "<h1>Ploop ploop im alive!</h1>\n";
+        "<h1>Ploop ploop im alive!!!</h1>\n";
  
     while (1) {
         int client = accept(srv, NULL, NULL);
